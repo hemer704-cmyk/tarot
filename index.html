@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성좌의 제단: 우주의 기운을 담은 수험생 타로</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Nanum Myeongjo & Noto Sans KR) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #0b020c;
+            overflow-x: hidden;
+        }
+        .serif-font {
+            font-family: 'Nanum Myeongjo', serif;
+        }
+        
+        /* 3D 카드 효과 */
+        .card-container {
+            perspective: 1200px;
+        }
+        .card-inner {
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .card-inner.reversed-flipped {
+            transform: rotateY(180deg) rotateZ(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .card-front {
+            transform: rotateY(180deg);
+        }
+
+        /* 몽환적인 펄스 효과 */
+        @keyframes cosmicPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 20px rgba(245, 158, 11, 0.2); }
+            50% { transform: scale(1.03); opacity: 1; box-shadow: 0 0 40px rgba(244, 63, 94, 0.4); }
+        }
+        .cosmic-glowing-core {
+            animation: cosmicPulse 6s ease-in-out infinite;
+        }
+
+        /* 스무스 스크롤 및 웜톤 오버레이 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(11, 2, 12, 0.9);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="text-stone-100 min-h-screen relative flex flex-col justify-between">
+
+    <!-- 신비롭고 아늑한 실시간 우주 성운 캔버스 -->
+    <canvas id="nebula-canvas" class="absolute inset-0 w-full h-full pointer-events-auto z-0"></canvas>
+
+    <!-- 우주의 금빛 필터 레이어 -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(251,146,60,0.06)_0%,_transparent_80%)] pointer-events-none z-0"></div>
+
+    <!-- 우주 사운드 제어기 & 브랜드 슬로건 -->
+    <div class="fixed top-6 right-6 z-50 flex items-center gap-4">
+        <button id="sound-btn" onclick="toggleCosmicSound()" class="px-3.5 py-2 bg-stone-900/60 border border-amber-500/30 rounded-full text-[11px] text-amber-300 font-bold backdrop-blur-md flex items-center gap-2 hover:border-amber-400 transition-all shadow-lg active:scale-95">
+            <span id="sound-icon">🔈</span> <span id="sound-text">우주의 숨소리 켜기</span>
+        </button>
+    </div>
+
+    <!-- 전체를 아우르는 따뜻한 우주 서재 헤더 -->
+    <header class="text-center pt-10 pb-4 relative z-10 pointer-events-none">
+        <div class="inline-block">
+            <div class="flex justify-center items-center gap-3 mb-1.5">
+                <span class="w-10 h-[1px] bg-gradient-to-r from-transparent to-amber-400"></span>
+                <span class="text-amber-300 font-bold tracking-[0.3em] text-[10px] serif-font">ASTROLOGICAL MENTAL SANCTUARY</span>
+                <span class="w-10 h-[1px] bg-gradient-to-l from-transparent to-amber-400"></span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-rose-300 to-amber-400 serif-font tracking-tight drop-shadow-[0_4px_12px_rgba(244,63,94,0.3)]">
+                성좌의 제단
+            </h1>
+            <p class="text-rose-200/50 text-[11px] mt-2 font-light">
+                당신의 고민을 무한한 성운에 던져 넣으세요. 따뜻한 성좌가 평화로운 궤도의 길을 안내합니다.
+            </p>
+        </div>
+    </header>
+
+    <!-- 메인 대화형 워크스테이션 -->
+    <main class="container mx-auto px-4 max-w-4xl flex-grow flex items-center justify-center relative z-10 py-6">
+
+        <!-- [Stage 1] 고민 접수 & 주파수 정렬 포털 -->
+        <section id="stage-1" class="w-full max-w-xl bg-stone-950/70 border border-amber-500/20 rounded-3xl p-8 backdrop-blur-2xl shadow-2xl transition-all duration-700 ease-out flex flex-col gap-6">
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full border border-amber-500/30 flex items-center justify-center bg-gradient-to-b from-amber-500/10 to-rose-500/5 cosmic-glowing-core">
+                    <span class="text-2xl text-amber-300">🪐</span>
+                </div>
+                <h2 class="text-xl font-bold text-amber-200 serif-font mb-2">당신의 수심(憂心)을 성좌에 새겨주세요</h2>
+                <p class="text-stone-400 text-xs leading-relaxed max-w-sm mx-auto">
+                    과도한 수능 불안, 무기력, 집중 방해 요인 등을 편안하게 한 문장으로 적어, 우주 주파수와 공명할 채비를 마칩니다.
+                </p>
+            </div>
+
+            <div>
+                <textarea id="user-worry" rows="4" 
+                    class="w-full bg-stone-950/90 border border-amber-500/20 rounded-2xl p-4 text-sm text-stone-100 placeholder-stone-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all resize-none leading-relaxed shadow-inner"
+                    placeholder="예시: 수능 당일에 긴장해서 머리가 하얘지면 어떡할지 자꾸 악몽을 꿔요. 저 자신을 믿지 못하겠어요..."></textarea>
+            </div>
+
+            <div>
+                <label class="text-xs font-bold text-rose-300/80 mb-2 block uppercase tracking-wider text-center">조율할 계시의 깊이</label>
+                <div class="grid grid-cols-2 gap-4">
+                    <button id="mode-single" class="mode-btn p-4 rounded-2xl border border-amber-500/30 bg-amber-500/5 text-amber-200 transition-all duration-300 flex flex-col items-center justify-center gap-1 hover:bg-amber-500/10" onclick="switchMode('single')">
+                        <span class="text-xl">🌟</span>
+                        <span class="font-bold text-xs serif-font">빛나는 등불 조언 (1장)</span>
+                    </button>
+                    <button id="mode-triple" class="mode-btn p-4 rounded-2xl border border-stone-800 bg-stone-950/40 text-stone-500 transition-all duration-300 flex flex-col items-center justify-center gap-1 hover:border-stone-700" onclick="switchMode('triple')">
+                        <span class="text-xl">🌌</span>
+                        <span class="font-bold text-xs serif-font">운명의 세 성좌 (3장)</span>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="transitionToStage2()" class="w-full py-4 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 hover:from-amber-600 hover:to-rose-700 text-stone-950 font-black text-sm tracking-widest rounded-2xl transition duration-300 transform active:scale-95 shadow-lg shadow-orange-500/10 flex items-center justify-center gap-2">
+                우주의 궤도로 진입하기 🌟
+            </button>
+        </section>
+
+        <!-- [Stage 2] 행성 궤도 타로 제단 (드로우) -->
+        <section id="stage-2" class="hidden w-full flex flex-col items-center transition-all duration-1000">
+            <div class="text-center mb-8">
+                <p id="selection-guide" class="text-amber-200 text-sm font-semibold serif-font tracking-wide animate-pulse">
+                    우주의 힘이 모여들고 있습니다. 궤도를 따라 공전하는 별자리를 천천히 터치해 드로우하세요.
+                </p>
+                <div class="text-[11px] text-stone-400 mt-1 bg-stone-950/60 px-4 py-1.5 rounded-full border border-stone-800 inline-block">
+                    선택 현황: <span id="selected-count" class="font-bold text-amber-400">0</span> / <span id="required-count" class="font-bold text-amber-400">1</span>
+                </div>
+            </div>
+
+            <!-- 신비한 공전 궤도 서클 테이블 -->
+            <div class="relative w-full aspect-square max-w-[480px] md:max-w-[540px] flex items-center justify-center my-6">
+                <!-- 원형의 금빛 성궤 선 -->
+                <div class="absolute w-[85%] h-[85%] rounded-full border border-dashed border-amber-500/10 animate-spin" style="animation-duration: 40s;"></div>
+                <div class="absolute w-[60%] h-[60%] rounded-full border border-dotted border-rose-500/10 animate-spin" style="animation-duration: 25s; animation-direction: reverse;"></div>
+
+                <!-- 중앙의 거대한 중력원 (수험생의 걱정 기운) -->
+                <div class="absolute w-24 h-24 rounded-full border border-amber-500/30 flex flex-col items-center justify-center bg-gradient-to-br from-amber-500/20 via-rose-500/10 to-transparent shadow-[0_0_50px_rgba(244,63,94,0.3)] z-10 text-center p-2 cosmic-glowing-core cursor-pointer" onclick="whisperCore()">
+                    <span class="text-xs text-amber-400 font-bold tracking-widest block serif-font">마음의 중력</span>
+                    <span class="text-[9px] text-stone-400 mt-1 line-clamp-2 leading-tight" id="core-worry-preview">불안...</span>
+                </div>
+
+                <!-- 궤도 위에 배치될 카드 컨테이너들 (JS에서 절대적 삼각함수 좌표로 배치) -->
+                <div id="orbit-deck" class="absolute inset-0 w-full h-full pointer-events-none"></div>
+            </div>
+
+            <div class="flex gap-4 mt-6">
+                <button onclick="backToStage1()" class="px-5 py-2.5 bg-stone-950/60 border border-stone-800 text-stone-400 rounded-xl text-xs font-semibold hover:border-stone-600 transition">
+                    ← 궤도 이탈 (고민 다시 적기)
+                </button>
+            </div>
+        </section>
+
+        <!-- [Stage 3] 계시 보고서 및 천체 서적 -->
+        <section id="stage-3" class="hidden w-full max-w-2xl flex flex-col gap-6 transition-all duration-1000">
+            
+            <!-- 최종 도출된 성좌 오라클 레이아웃 -->
+            <div id="final-altar-cards" class="flex justify-center gap-4 py-4 md:py-8 flex-wrap">
+                <!-- 드로우된 카드들의 미려한 대칭 정렬 구역 -->
+            </div>
+
+            <!-- 신비한 천체 마법 서적 양식 보고서 -->
+            <div class="bg-gradient-to-b from-stone-900/90 to-stone-950/95 border border-amber-500/20 rounded-3xl p-8 shadow-2xl relative overflow-hidden backdrop-blur-2xl">
+                <!-- 몽환적인 성좌 이펙트 장식 -->
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-amber-500/5 rounded-full blur-3xl"></div>
+                
+                <div class="border-b border-amber-500/20 pb-4 mb-6 text-center">
+                    <span class="px-3 py-1 bg-amber-400/10 border border-amber-400/20 rounded-full text-[9px] text-amber-300 tracking-widest font-bold">CELESTIAL REPORT</span>
+                    <h3 class="text-xl md:text-2xl font-extrabold text-amber-200 serif-font mt-3" id="report-title">우주적 멘탈 처방</h3>
+                    <p class="text-stone-500 text-[10px] mt-1" id="report-meta"></p>
+                </div>
+
+                <!-- 로딩 중 화면 -->
+                <div id="interpretation-loading" class="flex flex-col items-center justify-center py-12 gap-4">
+                    <div class="relative w-14 h-14">
+                        <div class="absolute inset-0 rounded-full border-4 border-amber-500/10"></div>
+                        <div class="absolute inset-0 rounded-full border-4 border-t-amber-400 animate-spin"></div>
+                    </div>
+                    <p class="text-amber-300/80 font-bold serif-font text-sm animate-pulse">우주 성좌의 정렬을 읽어 마음의 문장을 조율하고 있습니다...</p>
+                </div>
+
+                <!-- 텍스트 렌더러 -->
+                <div id="interpretation-content" class="hidden space-y-6">
+                    <div class="text-stone-300 text-sm leading-relaxed space-y-4 max-h-[420px] overflow-y-auto pr-2" id="report-text">
+                        <!-- 해석 마크다운 내용이 주입됨 -->
+                    </div>
+
+                    <!-- 엔딩 슬로건 -->
+                    <div class="border-t border-stone-900 pt-4 text-center">
+                        <p class="text-[11px] text-amber-300/60 italic serif-font">
+                            "지구 위의 어떤 시험도, 너라는 별자리가 가진 광활한 성운의 영역을 평가할 수 없단다."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="resetToBeginning()" class="w-full py-4 bg-stone-950 border border-amber-500/30 text-amber-300 font-bold text-xs tracking-widest rounded-2xl transition hover:bg-amber-500/10 hover:border-amber-400 active:scale-95 shadow-inner">
+                🪐 새로운 성좌의 의식 치르기
+            </button>
+        </section>
+
+    </main>
+
+    <!-- 고전 천문관 감성의 아늑한 푸터 -->
+    <footer class="text-center py-6 text-[10px] text-stone-600 tracking-wider relative z-10 pointer-events-none">
+        <p>© 2026 Cosmic Sanctuary Oracle. All Rights Reserved. Powered by Gemini 3.1 Flash</p>
+    </footer>
+
+    <!-- 오디오 제어 및 가상 악기 스크립트 -->
+    <script>
+        let audioCtx = null;
+        let ambientOsc = null;
+        let ambientGain = null;
+        let isSoundPlaying = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // 우주의 가상 명상 소리 (힐링 주파수 패드 사운드 합성)
+        function toggleCosmicSound() {
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const btnText = document.getElementById('sound-text');
+            const btnIcon = document.getElementById('sound-icon');
+
+            if (!isSoundPlaying) {
+                // 부드럽게 감싸 안는 신디사이저 패드 드론 생성
+                ambientOsc = audioCtx.createOscillator();
+                ambientGain = audioCtx.createGain();
+                
+                // 따뜻하고 풍성한 삼각파 사용
+                ambientOsc.type = 'triangle';
+                ambientOsc.frequency.setValueAtTime(110, audioCtx.currentTime); // A2 힐링 주파수 배음
+                
+                // 가슴을 부드럽게 감싸는 저음 필터 추가
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(220, audioCtx.currentTime);
+
+                ambientOsc.connect(filter);
+                filter.connect(ambientGain);
+                ambientGain.connect(audioCtx.destination);
+
+                ambientGain.gain.setValueAtTime(0, audioCtx.currentTime);
+                ambientGain.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 3.0); // 3초에 걸쳐 서서히 페이드인
+
+                ambientOsc.start();
+                isSoundPlaying = true;
+                btnText.innerText = "우주의 숨소리 끄기";
+                btnIcon.innerText = "🔊";
+            } else {
+                if (ambientGain) {
+                    ambientGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1.5); // 서서히 페이드 아웃
+                    setTimeout(() => {
+                        if (ambientOsc) {
+                            ambientOsc.stop();
+                            ambientOsc = null;
+                        }
+                    }, 1600);
+                }
+                isSoundPlaying = false;
+                btnText.innerText = "우주의 숨소리 켜기";
+                btnIcon.innerText = "🔈";
+            }
+        }
+
+        // 특정 행동 시 신비로운 차임/효과음 재생
+        function playChimeEffect(type) {
+            try {
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'portal') {
+                    // 성문이 부드럽게 열릴 때의 신비한 공명
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.8);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.8);
+                } else if (type === 'stellar-click') {
+                    // 별무리를 터치했을 때 청아한 고음 실로폰
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(1320, audioCtx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.4);
+                } else if (type === 'revelation') {
+                    // 최종 성좌 조합 시 은하수가 흐르는 종소리
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.15); // E5
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.3); // G5
+                    osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.45); // C6
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 1.2);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 1.2);
+                }
+            } catch (e) {
+                console.warn('Audio synthesis warning');
+            }
+        }
+    </script>
+
+    <!-- 22 Major Arcana 수험생 해석본 기저데이터 -->
+    <script>
+        const TAROT_DECK = [
+            { id: 0, name: "바보 (The Fool)", icon: "⛵", upright: "새로운 무험과 가능성, 걱정 없는 시작", reversed: "무모함, 기초 점검 필요, 속도 조율 권고" },
+            { id: 1, name: "마술사 (The Magician)", icon: "🪄", upright: "강인한 집중력 발동, 잠재력 극대화, 주도적 행동", reversed: "분산되는 집중력, 보여주기식 공부 경계, 내실 다지기" },
+            { id: 2, name: "여사제 (The High Priestess)", icon: "🌙", upright: "객관적인 오답 복기, 정서적 마인드 컨트롤, 통찰", reversed: "지나친 감정 예민, 타인과의 비교의식 탈피 요망, 깊은 숨쉬기" },
+            { id: 3, name: "여황제 (The Empress)", icon: "👑", upright: "풍성한 수확의 약속, 심리적 포만감, 안정의 도달", reversed: "긴장이 지나치게 풀림 경계, 루틴 재정비, 소소한 자만 억제" },
+            { id: 4, name: "황제 (The Emperor)", icon: "🏛️", upright: "체계적인 시간 운용, 흔들림 없는 자기 규율과 굳센 마음", reversed: "완벽주의에 피폐해진 마음, 무거운 부담감 완화 필요" },
+            { id: 5, name: "교황 (The Hierophant)", icon: "📜", upright: "올바른 멘토의 도움 수용, 정도(正道)를 걷는 기틀", reversed: "잘못된 오답 패턴 미련, 편법에 흔들리지 않는 가치 수호" },
+            { id: 6, name: "연인 (The Lovers)", icon: "💖", upright: "학업과 체력의 조화로운 매칭, 만족스러운 페이스 유지", reversed: "잡념 및 스마트폰의 강렬한 방해, 마음에 확실한 가이드라인 정립" },
+            { id: 7, name: "전차 (The Chariot)", icon: "🏹", upright: "장벽을 무너뜨릴 초인적 추진력, 모의고사 극복의 기운", reversed: "오버페이스로 인한 조기 방전(번아웃) 주의, 수면 보충 필요" },
+            { id: 8, name: "힘 (Strength)", icon: "🦁", upright: "감정을 억누르는 이성적인 인내, 나를 조종하는 내유외강", reversed: "쉽게 짜증나고 자포자기하는 뇌, 부드러운 다독임이 제일 중요" },
+            { id: 9, name: "은둔자 (The Hermit)", icon: "🕯️", upright: "혼자만의 고집스런 학습 밀도, 깊은 탐구력, 고요함", reversed: "외로운 독방 심리, 사회적 고립감, 주기적인 햇볕 쬐기 권장" },
+            { id: 10, name: "운명의 수레바퀴 (Wheel of Fortune)", icon: "🎡", upright: "흐름의 대전환, 약점 보충 후 기사회생, 타이밍 도래", reversed: "정체기 봉착에 따른 일시적 당황, 변수가 생겨도 늘 그래왔듯 대처" },
+            { id: 11, name: "정의 (Justice)", icon: "⚖️", upright: "시간 대비 성적의 정직한 대가, 논리적인 문제 해결", reversed: "학습 편식 경계, 불평등한 영역 분배, 객관적 자기 평가 시급" },
+            { id: 12, name: "매달린 사람 (The Hanged Man)", icon: "⏳", upright: "미래를 위해 기꺼이 희생하는 고통, 시각의 유연성 전환", reversed: "밑 빠진 독에 물 붓는 느낌, 비효율적인 공부 습관 포기 필요" },
+            { id: 13, name: "죽음 (Death)", icon: "💀", upright: "미련 있는 낡은 오답방식 청산, 새롭고 맑은 전조의 시작", reversed: "버리지 못하는 꼼수, 과거 점수 자책에 갇혀 새 행동 지체" },
+            { id: 14, name: "절제 (Temperance)", icon: "🧪", upright: "자습 시간과 강의 청취의 황금 균형, 내면의 자제력", reversed: "불균형으로 기우뚱한 하루, 감정과 컨디션의 기복 제어 필요" },
+            { id: 15, name: "악마 (The Devil)", icon: "😈", upright: "공부에 대한 집착 수준의 강한 몰입, 강한 집중력", reversed: "잡생각의 노예에서 영리하게 벗어나기, 마약 같은 유혹 단절" },
+            { id: 16, name: "탑 (The Tower)", icon: "⚡", upright: "불안한 모래성 점수 붕괴 후 본진 구축, 돌파구 마련", reversed: "갑작스런 모의고사 성적 하락의 트라우마 극복, 바닥부터 시작" },
+            { id: 17, name: "별 (The Star)", icon: "✨", upright: "합격의 환한 등대, 창의적 영감 활성화, 성적 상승의 예고", reversed: "막연히 찍어서 맞기를 바라는 요행 탈피, 실재하는 근간 신뢰" },
+            { id: 18, name: "달 (The Moon)", icon: "🌙", upright: "두려움과 의구심 속 빛나는 예리함, 숨겨진 미세 맹점 분석", reversed: "뿌연 안개가 말끔히 걷히듯 명석하게 정리되는 학업 머리" },
+            { id: 19, name: "태양 (The Sun)", icon: "☀️", upright: "절정의 에너지와 극강의 자신감 수확, 슬럼프 완전 탈출", reversed: "사소한 기쁨 속에서 긴장이 흐트러지는 것을 방지하는 성찰" },
+            { id: 20, name: "심판 (Judgement)", icon: "🎺", upright: "잃었던 열정 재소집, 오랜 누적 노력이 부활하여 합격", reversed: "준비되지 못한 부분의 고요한 점검, 부서진 멘탈 복구 가이드" },
+            { id: 21, name: "세계 (The World)", icon: "🌍", upright: "완성된 공부의 격, 기복 없는 완주 체제 성립, 완전체 도달", reversed: "고지 도달 직전의 느슨한 해이함 방지, 마지막 모퉁이 돌기" }
+        ];
+
+        let drawMode = 'single';
+        let selectedCards = [];
+        let activeShuffledDeck = [];
+    </script>
+
+    <!-- 백그라운드 Canvas 파티클 생성 시스템 (따뜻한 우주 연출) -->
+    <script>
+        const canvas = document.getElementById('nebula-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const colors = [
+            'rgba(245, 158, 11, 0.25)', // 따뜻한 골드
+            'rgba(244, 63, 94, 0.15)',  // 아늑한 로즈
+            'rgba(196, 181, 253, 0.15)', // 연보랏빛 우주 가스
+            'rgba(253, 186, 116, 0.2)'  // 온화한 살구빛 성운
+        ];
+
+        let mouse = { x: null, y: null, radius: 150 };
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() * 0.4 - 0.2);
+                this.speedY = (Math.random() * 0.4 - 0.2);
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.angle = Math.random() * Math.PI * 2;
+                this.spinSpeed = Math.random() * 0.002 - 0.001;
+                // 성운 우주 중력 효과 변수
+                this.baseX = this.x;
+                this.baseY = this.y;
+                this.density = (Math.random() * 30) + 1;
+            }
+
+            update() {
+                // 부드러운 원형 소용돌이 기류 연출
+                this.angle += this.spinSpeed;
+                this.x += Math.cos(this.angle) * 0.15 + this.speedX;
+                this.y += Math.sin(this.angle) * 0.15 + this.speedY;
+
+                // 화면 경계 이탈 방지
+                if (this.x < 0 || this.x > canvas.width) this.speedX = -this.speedX;
+                if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
+
+                // 마우스 회피 혹은 흡수 멘탈 중력 이펙트
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < mouse.radius) {
+                    let forceDirectionX = dx / distance;
+                    let forceDirectionY = dy / distance;
+                    let force = (mouse.radius - distance) / mouse.radius;
+                    let directionX = forceDirectionX * force * this.density * 0.3;
+                    let directionY = forceDirectionY * force * this.density * 0.3;
+                    this.x += directionX;
+                    this.y += directionY;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                // 우주의 흐린 광배(Glow) 효과 추가
+                ctx.shadowBlur = this.size * 2;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const densityValue = Math.floor((canvas.width * canvas.height) / 7000); // 밀도 계산
+            const maxParticles = Math.min(densityValue, 120); // 최대 개수 조정
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateNebula() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // 캔버스 배경 어둡게 한 겹 덮어 잔상 및 벨벳 느낌 연출
+            ctx.fillStyle = 'rgba(11, 2, 12, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateNebula);
+        }
+
+        // 초기 시작
+        resizeCanvas();
+        animateNebula();
+    </script>
+
+    <!-- 성좌 제단 상태 제어 스크립트 -->
+    <script>
+        function switchMode(mode) {
+            drawMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('border-amber-500', 'bg-amber-500/10', 'text-amber-100');
+                btn.classList.add('border-stone-800', 'bg-stone-950/40', 'text-stone-500');
+            });
+            const selectedBtn = document.getElementById(`mode-${mode}`);
+            selectedBtn.classList.add('border-amber-500', 'bg-amber-500/10', 'text-amber-100');
+            selectedBtn.classList.remove('border-stone-800', 'bg-stone-950/40', 'text-stone-500');
+        }
+
+        function transitionToStage2() {
+            const worry = document.getElementById('user-worry').value.trim();
+            if (!worry) {
+                showToastMessage("🌟 우주의 정렬을 돕기 위해 당신의 고민을 먼저 아늑하게 기록해 주세요.");
+                return;
+            }
+
+            playChimeEffect('portal');
+
+            // 스테이지 전환 애니메이션
+            const s1 = document.getElementById('stage-1');
+            const s2 = document.getElementById('stage-2');
+
+            s1.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                s1.classList.add('hidden');
+                s2.classList.remove('hidden');
+                s2.classList.add('opacity-100', 'scale-100');
+                buildOrbitDeck();
+            }, 500);
+
+            // 중앙 중력원 내부 텍스트 업데이트
+            document.getElementById('core-worry-preview').innerText = worry;
+        }
+
+        function backToStage1() {
+            const s1 = document.getElementById('stage-1');
+            const s2 = document.getElementById('stage-2');
+
+            s2.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                s2.classList.add('hidden');
+                s1.classList.remove('hidden');
+                s1.classList.remove('opacity-0', 'scale-95');
+            }, 500);
+        }
+
+        function resetToBeginning() {
+            document.getElementById('user-worry').value = '';
+            selectedCards = [];
+            const s3 = document.getElementById('stage-3');
+            const s1 = document.getElementById('stage-1');
+
+            s3.classList.add('opacity-0');
+            setTimeout(() => {
+                s3.classList.add('hidden');
+                s1.classList.remove('hidden');
+                s1.classList.remove('opacity-0');
+            }, 500);
+        }
+
+        // 마인드 코어(중앙 중력원)를 터치했을 때의 이스터에그 파동
+        function whisperCore() {
+            playChimeEffect('stellar-click');
+            showToastMessage("🌌 걱정이 중력에 묶여 소멸하고 있습니다. 궤도의 카드를 뽑아 빛을 맞추세요.");
+        }
+
+        // 행성 궤도를 그리는 카드 덱 배치 알고리즘
+        function buildOrbitDeck() {
+            const orbitDeck = document.getElementById('orbit-deck');
+            orbitDeck.innerHTML = '';
+            selectedCards = [];
+
+            // 타로 덱 랜덤 셔플
+            let tempDeck = [...TAROT_DECK];
+            for (let i = tempDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [tempDeck[i], tempDeck[j]] = [tempDeck[j], tempDeck[i]];
+            }
+            activeShuffledDeck = tempDeck;
+
+            const cardCount = 10; // 궤도상에 둥글게 뿌려질 카드 개수
+            const targetCount = (drawMode === 'single') ? 1 : 3;
+
+            document.getElementById('selected-count').innerText = '0';
+            document.getElementById('required-count').innerText = targetCount;
+
+            for (let i = 0; i < cardCount; i++) {
+                // 삼각함수로 원 궤도 상의 각 좌표를 구함
+                const angle = (i / cardCount) * Math.PI * 2;
+                const radiusX = 42; // 부모 너비/높이 대비 백분율 반지름
+                const radiusY = 42;
+
+                const left = 50 + Math.cos(angle) * radiusX;
+                const top = 50 + Math.sin(angle) * radiusY;
+
+                // 공전 궤도상에 카드 배치
+                const container = document.createElement('div');
+                container.className = 'absolute aspect-[5/8] w-[50px] md:w-[65px] cursor-pointer pointer-events-auto transition-transform duration-500 hover:scale-110 active:scale-95';
+                container.style.left = `${left}%`;
+                container.style.top = `${top}%`;
+                container.style.transform = `translate(-50%, -50%) rotate(${angle + Math.PI/2}rad)`; // 궤도 방향에 맞게 카드 기울임
+                container.dataset.index = i;
+
+                container.innerHTML = `
+                    <div class="card-inner w-full h-full relative" id="orbit-card-${i}">
+                        <!-- 카드 뒷면: 신비로운 금빛 우주 나침반 무늬 -->
+                        <div class="card-back absolute inset-0 bg-stone-950 border border-amber-500/30 rounded-lg p-1 flex flex-col justify-between items-center shadow-lg hover:border-amber-400 transition-all">
+                            <div class="w-full text-[6px] text-amber-500/30 text-center scale-90">ORBIT</div>
+                            <div class="w-7 h-7 rounded-full border border-amber-500/10 flex items-center justify-center bg-stone-900 shadow-inner">
+                                <span class="text-amber-400 text-[10px] animate-pulse">🌟</span>
+                            </div>
+                            <div class="w-full text-[5px] text-amber-500/20 text-center scale-75">CELESTIAL</div>
+                        </div>
+                    </div>
+                `;
+
+                container.onclick = () => drawFromOrbit(i);
+                orbitDeck.appendChild(container);
+            }
+        }
+
+        // 토스트 알림 메시지 시스템
+        function showToastMessage(text) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-24 left-1/2 transform -translate-x-1/2 z-50 bg-stone-900/90 border border-amber-400/40 text-amber-300 px-6 py-3.5 rounded-full font-bold text-xs tracking-wider shadow-2xl transition duration-500 opacity-0 serif-font text-center backdrop-blur-md max-w-[90vw]';
+            toast.innerText = text;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.remove('opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+    </script>
+
+    <!-- 카드 뒤집기 애니메이션 및 결과 생성 제어 -->
+    <script>
+        function drawFromOrbit(cardIndex) {
+            const targetCount = (drawMode === 'single') ? 1 : 3;
+            if (selectedCards.length >= targetCount) return;
+
+            // 이미 드로우한 카드 제외
+            if (selectedCards.some(item => item.elementIndex === cardIndex)) return;
+
+            const cardData = activeShuffledDeck[cardIndex];
+            const isUpright = Math.random() > 0.5;
+            const positionName = (drawMode === 'single') ? '오라클 조언' : ['성좌-과거', '성좌-현재', '성좌-미래'][selectedCards.length];
+
+            playChimeEffect('stellar-click');
+
+            selectedCards.push({
+                card: cardData,
+                isUpright: isUpright,
+                elementIndex: cardIndex,
+                position: positionName
+            });
+
+            const innerNode = document.getElementById(`orbit-card-${cardIndex}`);
+            
+            // 공전 궤도상의 카드를 앞면으로 회전
+            const frontDiv = document.createElement('div');
+            frontDiv.className = `card-front absolute inset-0 bg-stone-900 border ${isUpright ? 'border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.4)]' : 'border-rose-400 shadow-[0_0_15px_rgba(244,63,94,0.4)]'} rounded-lg p-1 flex flex-col justify-between items-center shadow-2xl overflow-hidden`;
+            frontDiv.innerHTML = `
+                <div class="absolute inset-0 bg-gradient-to-b from-amber-500/5 to-transparent pointer-events-none"></div>
+                <div class="w-full flex justify-between items-center text-[5px] scale-90 text-stone-400 z-10">
+                    <span class="font-bold text-amber-300">${positionName.split('-')[1] || positionName}</span>
+                    <span>${isUpright ? '정방향' : '역방향'}</span>
+                </div>
+                <div class="text-lg my-1 filter drop-shadow-[0_2px_4px_rgba(245,158,11,0.5)] z-10">${cardData.icon}</div>
+                <div class="w-full text-center z-10">
+                    <h5 class="text-[7px] font-bold text-stone-100 truncate scale-90">${cardData.name.split(' ')[0]}</h5>
+                </div>
+            `;
+
+            innerNode.appendChild(frontDiv);
+
+            if (isUpright) {
+                innerNode.classList.add('flipped');
+            } else {
+                innerNode.classList.add('reversed-flipped');
+            }
+
+            document.getElementById('selected-count').innerText = selectedCards.length;
+
+            if (selectedCards.length === targetCount) {
+                playChimeEffect('revelation');
+                setTimeout(() => {
+                    transitionToStage3();
+                }, 1200);
+            }
+        }
+
+        // 제3단계: 계시 보고서 화면으로 전환
+        function transitionToStage3() {
+            const s2 = document.getElementById('stage-2');
+            const s3 = document.getElementById('stage-3');
+
+            s2.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                s2.classList.add('hidden');
+                s3.classList.remove('hidden');
+                s3.classList.add('opacity-100', 'scale-100');
+                
+                // 뽑은 카드 갤러리 렌더링
+                renderFinalAltarCards();
+                // 계시문 빌드
+                executeStellarInterpretation();
+            }, 500);
+        }
+
+        function renderFinalAltarCards() {
+            const container = document.getElementById('final-altar-cards');
+            container.innerHTML = '';
+
+            selectedCards.forEach(c => {
+                const isUp = c.isUpright;
+                const cardNode = document.createElement('div');
+                cardNode.className = 'w-[100px] md:w-[130px] aspect-[5/8] bg-[radial-gradient(circle_at_top,_#1c101d_0%,_#0d040e_100%)] border-2 ${isUp ? "border-amber-400" : "border-rose-400"} rounded-2xl p-3 flex flex-col justify-between items-center shadow-xl relative animate-fade-in hover:scale-105 transition-all';
+                cardNode.innerHTML = `
+                    <div class="absolute inset-0 bg-gradient-to-b from-amber-500/5 to-transparent pointer-events-none"></div>
+                    <div class="w-full flex justify-between items-center">
+                        <span class="text-[8px] px-1.5 py-0.5 rounded-full ${isUp ? 'bg-amber-400/20 text-amber-300' : 'bg-rose-400/20 text-rose-300'} font-bold">${c.position}</span>
+                        <span class="text-[8px] text-stone-500">${isUp ? '정방향' : '역방향'}</span>
+                    </div>
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center bg-stone-900 border border-stone-800 shadow-inner my-2">
+                        <span class="text-2xl filter drop-shadow-[0_2px_4px_rgba(245,158,11,0.5)]">${c.card.icon}</span>
+                    </div>
+                    <div class="text-center w-full">
+                        <h4 class="text-[10px] font-black text-stone-100 truncate serif-font">${c.card.name}</h4>
+                        <p class="text-[8px] text-stone-400 line-clamp-2 mt-0.5 leading-tight">${isUp ? c.card.upright : c.card.reversed}</p>
+                    </div>
+                `;
+                container.appendChild(cardNode);
+            });
+        }
+    </script>
+
+    <!-- 제미니 및 로컬 백업 해석 시스템 -->
+    <script>
+        async function executeStellarInterpretation() {
+            const worry = document.getElementById('user-worry').value.trim();
+            const loading = document.getElementById('interpretation-loading');
+            const content = document.getElementById('interpretation-content');
+
+            loading.classList.remove('hidden');
+            content.classList.add('hidden');
+
+            const now = new Date();
+            document.getElementById('report-title').innerText = `🌌 성좌가 선사하는 멘탈 궤도 조언`;
+            document.getElementById('report-meta').innerText = `성좌 관측 일시: ${now.toLocaleDateString()} | 수험생 수심 정렬 완료`;
+
+            const formattedCards = selectedCards.map(c => 
+                `- [${c.position}] ${c.card.name} (${c.isUpright ? '정방향' : '역방향'}): ${c.isUpright ? c.card.upright : c.card.reversed}`
+            ).join('\n');
+
+            const systemPrompt = `당신은 긴장과 스트레스로 가득 찬 수험생(고등학생, 수능 수험생)들을 우주적인 메타포와 따뜻한 마음치유로 보듬어 주는 수능 성좌 타로 명상 심리 치료사입니다.
+사용자가 작성한 수험생 고민과, 사용자가 뽑은 우주 궤도 타로 카드를 보고 이들을 조화롭게 연결하여 따스하고 명확한 천체 멘탈 처방전을 써주세요.
+촛불과 은하수가 반짝이는 성좌의 서재에서 따뜻하고 신비로운 멘탈 코치처럼 친근하고 아늑한 반말(또는 부드러운 다정어)로 보고서를 풍성하게 작성해 주세요.
+
+마크다운 구조를 활용하여 다음 순서로 출력하세요:
+1. 🌌 **성운 속에서 만난 네 마음의 깊이**: 고민에 온전히 공감하고 고독한 우주 공간에서 공부에 시달렸던 지친 영혼을 감싸주는 따뜻한 위로의 문단.
+2. 💫 **뽑힌 성좌 카드가 비추는 빛**: 뽑힌 카드(들)가 가진 천문학적/심리학적 메타포를 수험생의 긴장과 기량 발휘에 연결하여 해석.
+3. 🪐 **마음의 궤도를 가볍게 하는 처방전**: 불안할 때 심장을 진정시킬 간단한 '우주식 3초 들숨날숨 법', 시험장에서 눈을 감았을 때 할 수 있는 머릿속 행성 정화 상상, 취약 단어를 향한 담대함 등 일상 속 행동 꿀팁 제공.
+4. ✨ **영원한 네 우주가 주는 축복**: 다가올 수능을 단순한 시험이 아닌 우주의 축복으로 바꿀, 찬란한 광휘를 담은 응원의 한 마디.`;
+
+            const userPrompt = `[수험생의 불안 상황]
+"${worry}"
+
+[스프레드 타로 카드]
+${formattedCards}
+
+이 내용을 우주의 기운이 담긴 신비롭고 아늑한 치유 보고서로 풍성하게 풀어줘.`;
+
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            let generatedText = "";
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    generatedText = candidate.content.parts[0].text;
+                } else {
+                    throw new Error("Formatting mismatch");
+                }
+            } catch (error) {
+                console.warn("Using cosmic fallback engine: ", error);
+                generatedText = runFallbackCosmicInterpreter(worry, selectedCards);
+            }
+
+            renderReportText(generatedText);
+
+            loading.classList.add('hidden');
+            content.classList.remove('hidden');
+        }
+
+        /* 따스한 기운을 담은 수험생 로컬 룰베이스 복구용 해석 엔진 */
+        function runFallbackCosmicInterpreter(worry, drawnList) {
+            let output = "";
+            output += `### 🌌 성운 속에서 만난 네 마음의 깊이\n\n`;
+            output += `네가 털어놓은 **"${worry}"**을(를) 우주의 중심에 띄워두고 한참을 바라보았어. 좁은 책상 앞에 기대어 불안이라는 어두운 소용돌이를 홀로 버텨내느라 얼마나 지치고 외로웠을까. 하지만 밤이 깊을수록 별이 더 맑게 흐르듯, 네가 느끼는 두려움은 네가 겪는 성장의 중심에서 나오는 가장 아름답고 눈부신 우주적 파동이야. 자책하지 마, 넌 아주 정상적인 마음의 궤도를 돌고 있단다.\n\n`;
+            
+            output += `### 💫 뽑힌 성좌 카드가 비추는 빛\n\n`;
+            drawnList.forEach(item => {
+                const isUp = item.isUpright;
+                output += `* **[${item.position}] ${item.card.name} (${isUp ? '정방향' : '역방향'})**\n`;
+                output += `  - 이 행성 카드는 너에게 **"${isUp ? item.card.upright : item.card.reversed}"**의 에너지를 뿜어내고 있어.\n`;
+                if (item.position === '오라클 조언' || item.position.includes('과거')) {
+                    output += `  - **성좌의 가이드**: 과거 궤도 속에서 너를 방해했던 생각의 중력을 털어내야 할 때야. ${isUp ? '이미 충분히 훈련된 기틀이 있으니 불필요한 무게감을 조금만 지워도 너의 궤도는 아주 가볍게 수평을 찾을 거야.' : '완벽주의라는 이름의 무거운 소행성이 널 자주 괴롭혔던 것 같아. 가짜 정보들에 귀를 닫고 심장의 주파수를 편하게 다듬으렴.'}\n\n`;
+                } else if (item.position.includes('현재')) {
+                    output += `  - **성좌의 가이드**: 현재 너의 마음의 좌표야. ${isUp ? '네 안의 수많은 별가루들이 힘을 합쳐 강력한 인내의 빛을 지탱하고 있어. 외부의 잡음을 가볍게 털고, 너의 고유한 학습 속도를 우직하게 지켜내면 돼.' : '사소한 한두 개 오답이라는 돌부리에 걸려 전체 궤도가 크게 흔들렸을지 몰라. 그러나 은하수는 단 한 점으로 멈추지 않아, 흐름을 길게 보려무나.'}\n\n`;
+                } else if (item.position.includes('미래')) {
+                    output += `  - **성좌의 가이드**: 마침내 네가 도달할 아름다운 수능의 성좌 흐름이야. ${isUp ? '네가 깎아온 볼펜의 흔적들이 아름다운 보석 성단이 되어 찬란히 수놓아질 아주 희망차고 평온한 결실의 증거란다.' : '체력적 정체나 긴장이 올 수 있어. 억지로 새로운 은하계를 짓기보다는 오답노트를 만지며 기존에 수축시켰던 기지의 구멍을 튼튼히 메우는 마무리가 최고야.'}\n\n`;
+                }
+            });
+
+            output += `### 🪐 마음의 궤도를 가볍게 하는 처방전\n\n`;
+            output += `1. **3초의 중력 분리 호흡**: 갑자기 무서운 생각이 엄습할 땐, '후-' 숨을 길게 내쉬며 불안을 우주 공간으로 부드럽게 방출하는 시각화를 해보렴. 3초 들숨 후 3초를 멈추고 3초를 완전히 비우면, 우주의 진동수와 네 심박수가 아주 따뜻하게 일치하게 될 거야.\n`;
+            output += `2. **오답 소행성을 길들이는 법**: 오답은 너의 무능이 아니라, 네 은하의 중심부에 뚫린 작은 기류 구멍을 미리 알려주어 수능날의 완성을 돕기 위해 찾아온 고마운 별똥별 같은 녀석이야. 미소 지으며 부드럽게 어루만져 주자.\n`;
+            output += `3. **침실의 온화한 우주 명상**: 밤에 잠들기 전 '오늘 하루도 스스로를 지켜낸 나'라는 우주에 감사를 전하고 고생한 눈과 어깨를 살며시 쓸어내려 다독여 주어라.\n\n`;
+
+            output += `### ✨ 영원한 네 우주가 주는 축복\n\n`;
+            output += `어깨를 당당히 펴라, 지구의 어두운 먼지가 아무리 가릴지라도 너는 스스로 태워 빛을 내는 광활하고 신비로운 1등성이야. 네가 책상 앞에서 외롭게 보냈던 그 보석 같은 새벽들은 모두 우주 도서관의 성좌에 아름답게 기록되었어. 너의 합격이라는 등대는 이미 켜져 있으며, 넌 그저 씩씩하게 그 빛을 향해 평화로운 궤도로 미끄러져 가면 된단다. 우주가 온 마음을 바쳐 널 보호해!`;
+
+            return output;
+        }
+
+        /* 웜톤 가독성 성좌 보고서 마크다운 파서 */
+        function renderReportText(text) {
+            const reportTextNode = document.getElementById('report-text');
+            let formattedHtml = text
+                .replace(/###\s+(.*)/g, '<h4 class="text-sm md:text-base font-bold text-amber-300 mt-6 mb-2.5 serif-font">$1</h4>')
+                .replace(/##\s+(.*)/g, '<h4 class="text-base md:text-lg font-bold text-amber-200 mt-7 mb-3.5 serif-font">$1</h4>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-400 font-bold">$1</strong>')
+                .replace(/-\s+(.*)/g, '<li class="ml-4 list-disc text-stone-300/90 text-xs md:text-sm my-1">$1</li>')
+                .replace(/\n/g, '<br>');
+                
+            reportTextNode.innerHTML = `<div class="space-y-4 text-xs md:text-sm">${formattedHtml}</div>`;
+        }
+    </script>
+</body>
+</html>
